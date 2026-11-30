@@ -1,0 +1,68 @@
+import math
+
+def alpha_beta_search(depth, node_index, is_maximizing_player, values, alpha, beta, max_depth):
+    if depth == max_depth:
+        return values[node_index]
+
+    if is_maximizing_player:
+        best_val = -math.inf
+        
+        for i in range(2):
+            val = alpha_beta_search(
+                depth + 1, 
+                node_index * 2 + i, 
+                False, 
+                values, 
+                alpha, 
+                beta, 
+                max_depth
+            )
+            best_val = max(best_val, val)
+            
+            if best_val >= beta:
+                print(f"Pruned at MAX node (depth {depth}) with value {best_val} >= beta {beta}")
+                return best_val
+                
+            alpha = max(alpha, best_val)
+            
+        return best_val
+
+    else:
+        best_val = math.inf
+        
+        for i in range(2):
+            val = alpha_beta_search(
+                depth + 1, 
+                node_index * 2 + i, 
+                True, 
+                values, 
+                alpha, 
+                beta, 
+                max_depth
+            )
+            best_val = min(best_val, val)
+            
+            if best_val <= alpha:
+                print(f"Pruned at MIN node (depth {depth}) with value {best_val} <= alpha {alpha}")
+                return best_val
+                
+            beta = min(beta, best_val)
+            
+        return best_val
+
+if __name__ == "__main__":
+    leaf_values = [10, 9, 14, 18, 5, 4, 50, 3]
+    tree_depth = int(math.log2(len(leaf_values)))
+    
+    optimal_value = alpha_beta_search(
+        depth=0, 
+        node_index=0, 
+        is_maximizing_player=True, 
+        values=leaf_values, 
+        alpha=-math.inf, 
+        beta=math.inf, 
+        max_depth=tree_depth
+    )
+    
+    print(f"\nThe optimal value for the root node is: {optimal_value}")
+
