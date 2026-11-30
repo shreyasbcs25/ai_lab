@@ -162,3 +162,5 @@ if __name__ == "__main__":
     neg_goal = [parse_literal(lit) for lit in raw_negated_goal]
 
     print_resolution_tree(kb, neg_goal)
+
+print("Shreyas","1BM25CS521")
