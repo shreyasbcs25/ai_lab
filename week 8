@@ -105,3 +105,6 @@ for fact in inferred_kb:
 
 print(f"\nQuery: {query[0]}({', '.join(query[1:])})")
 print(f"Proven: {result}")
+
+
+print("Shreyas","1BM25CS521")
